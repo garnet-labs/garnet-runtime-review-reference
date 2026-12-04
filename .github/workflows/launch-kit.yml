@@ -25,3 +25,5 @@ jobs:
           node-version: "20"
       - run: node --test launch-kit/test/skill-parity.test.js
       - run: npm test --prefix launch-kit/sample
+      - run: node --test launch-kit/runtime-check/test/
+      - run: npm test --prefix launch-kit/runtime-check/example
