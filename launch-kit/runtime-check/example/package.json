@@ -1,0 +1,8 @@
+{
+  "name": "runtime-check-example",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": { "test": "node --test" },
+  "dependencies": { "quiet-dep": "file:fixtures/quiet-dep/1.0.0" }
+}
