@@ -23,7 +23,7 @@ Keep these questions separate. A single field never answers more than one of the
 
 ## 2. Get the head first
 
-Read the pull request's `head.sha` from GitHub, for example with `gh pr view <n> --json headRefOid`. <!-- sg:E1 -->
+Read the pull request's `head.sha` from GitHub (for example via your GitHub PR tool or `gh api repos/<owner>/<repo>/pulls/<n> -q .head.sha`). <!-- sg:E1 -->
 - Never use the workflow's test-merge SHA. In profiles, `data.scenarios.github.sha` is that test-merge commit; the head is `head_sha`.
 - Never use a SHA remembered from earlier in the task.
 - Every verdict below is about this one head. A new push is a new head that needs a new read.
@@ -58,7 +58,7 @@ gh api "repos/<owner>/<repo>/commits/<head>/check-runs?check_name=Garnet%20recor
 Ignore any other app, name or head, however similar it looks.
 
 **Parse `output.summary`.** It must contain exactly one fenced JSON block. Parse it as data. <!-- sg:C3 -->
-- Required keys: `outcome`, `status`, `head_sha`, `capture_quality`, `scope`, `details_url`.
+- Required keys: `outcome`, `status`, `head_sha`, `capture_quality`, `details_url`; `scope` is required unless `outcome == "first"` (omitted on first records).
 - Optional counts: `jobs`, `changed`, `added`, `removed`, `incomplete`.
 - The summary's `head_sha` must equal the check's `head_sha`.
 
