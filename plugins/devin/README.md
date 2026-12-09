@@ -1,6 +1,6 @@
 # Garnet Runtime Review for Devin
 
-Kernel-level runtime evidence for every GitHub Actions pull request: what your change executed, every outbound connection it made, and the execution chain behind each — with zero-key GitHub OIDC on public repositories.
+Kernel-level CI runtime evidence for pull requests (GitHub Actions today): what your change executed, every outbound connection it made, and the execution chain behind each — with zero-key GitHub OIDC on public repositories. This plugin reads the CI record and installs no hooks.
 
 ## What this plugin ships
 

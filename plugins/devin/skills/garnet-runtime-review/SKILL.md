@@ -25,7 +25,7 @@ metadata:
 
 # Garnet Runtime Review
 
-Garnet records what GitHub Actions jobs do at runtime: each outbound connection, the execution chain behind it (process ancestry from the runner's root) and the workflow step. It compares a pull request's record with a baseline.
+Garnet Runtime Review is the CI runtime record (GitHub Actions today) and the skill that reads it. It records what GitHub Actions jobs do at runtime — each outbound connection, the execution chain behind it (process ancestry from the runner's root) and the workflow step — and compares a pull request's record with a baseline. This skill installs no hooks and does not record inside the agent's own session.
 
 - The `garnet-org/action` step records the job.
 - The Garnet GitHub App (`garnet-runtime-review`) publishes the `Garnet record ready` check and the Runtime Review comment.
